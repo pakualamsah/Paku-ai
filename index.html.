@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAKU AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101322;color:white;font-family:Arial,sans-serif;padding:20px}
+.container{max-width:600px;margin:auto}
+header{text-align:center;padding:25px 10px}
+.logo{font-size:45px}
+h1{color:#72e6ff;margin:10px}
+p{color:#b9c2d8}
+.card{background:#1c2338;padding:20px;border-radius:16px;margin:15px 0}
+label{display:block;margin:14px 0 7px}
+select,textarea,input{width:100%;padding:13px;border-radius:9px;border:1px solid #46516e;background:#11182b;color:white;font-size:15px}
+textarea{min-height:100px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#16c5d9;color:#07111b;font-size:16px;font-weight:bold;margin-top:15px}
+#hasil{white-space:pre-wrap;line-height:1.6}
+footer{text-align:center;color:#8792a9;padding:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">🤖</div>
+<h1>PAKU AI</h1>
+<p>Asisten Kreator Facebook Pro</p>
+</header>
+
+<div class="card">
+<h3>🎬 Buat Ide Konten</h3>
+<label>Pilih tema</label>
+<select id="tema">
+<option>Fakta unik mengejutkan</option>
+<option>Cerita sedih dan mengharukan</option>
+<option>Motivasi kehidupan</option>
+<option>Misteri dan kejadian aneh</option>
+<option>Cerita keluarga</option>
+</select>
+
+<label>Gaya video</label>
+<select id="gaya">
+<option>Claymation 3D</option>
+<option>Sinematik realistis</option>
+<option>Animasi 3D</option>
+</select>
+
+<label>Durasi video</label>
+<select id="durasi">
+<option>20 detik</option>
+<option>30 detik</option>
+<option>60 detik</option>
+</select>
+
+<button onclick="buatIde()">BUAT KONSEP KONTEN</button>
+</div>
+
+<div class="card">
+<h3>📝 Hasil Konsep</h3>
+<div id="hasil">Hasil konten akan muncul di sini.</div>
+<button onclick="salin()">SALIN HASIL</button>
+</div>
+
+<footer>PAKU AI • Versi 1.0</footer>
+</div>
+
+<script>
+function buatIde(){
+let tema=document.getElementById('tema').value;
+let gaya=document.getElementById('gaya').value;
+let durasi=document.getElementById('durasi').value;
+let hasil=`PAKU AI - KONSEP VIDEO
+
+Tema: ${tema}
+Visual: ${gaya}
+Durasi: ${durasi}
+
+JUDUL:
+Rahasia yang Tidak Pernah Kamu Ketahui!
+
+PEMBUKA:
+"Tunggu dulu! Ada sesuatu yang mungkin belum pernah kamu ketahui."
+
+ADEGAN 1:
+Tampilkan objek utama dengan visual menarik.
+
+ADEGAN 2:
+Berikan fakta atau konflik yang mengejutkan.
+
+ADEGAN 3:
+Ungkap informasi paling menarik.
+
+PENUTUP:
+"Bagaimana menurutmu? Tulis pendapatmu di komentar!"
+
+NARASI:
+Buat narasi pria dewasa dengan suara jelas, misterius dan menarik.
+
+CATATAN:
+Tambahkan musik latar dan subtitle agar video lebih menarik.`;
+document.getElementById('hasil').innerText=hasil;
+}
+function salin(){
+let teks=document.getElementById('hasil').innerText;
+if(navigator.clipboard){
+navigator.clipboard.writeText(teks).then(()=>alert('Berhasil disalin!'));
+}else{
+alert('Silakan salin teks secara manual.');
+}
+}
+</script>
+</body>
+</html>
