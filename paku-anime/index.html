@@ -87,7 +87,7 @@ function render(){
  const q=document.getElementById("search").value.toLowerCase();
  const list=anime.filter(a=>(selected==="Semua"||a.genre===selected)&&a.title.toLowerCase().includes(q));
  document.getElementById("catalog").innerHTML=list.map(a=>`
- https://github.com/pakualamsah/Paku-ai/edit/main/paku-anime/index.html?utm_source=chatgpt.com
+ <article class="card" onclick="alert('${a.title} - ${a.desc} - Film segera hadir!')">
   <div class="poster">${a.emoji}</div>
   <div class="info">
    <h3>${a.title}</h3>
