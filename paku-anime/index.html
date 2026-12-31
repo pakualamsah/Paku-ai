@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>PAKU ANIME</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b14;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#111522;position:sticky;top:0;z-index:2}
+.logo{font-size:27px;font-weight:900;color:#ffb52e}
+.logo span{color:#fff}
+header p{color:#aab1c4;margin:6px 0 0;font-size:13px}
+main{padding:18px;max-width:950px;margin:auto}
+.hero{padding:28px 20px;border-radius:18px;background:linear-gradient(130deg,#51217e,#142b58);margin-bottom:22px}
+.hero h1{font-size:28px;margin:0 0 10px}
+.hero p{line-height:1.5;color:#e3dff1}
+.search{width:100%;padding:15px;border:1px solid #343b50;border-radius:12px;background:#171d2b;color:white;font-size:16px;margin-bottom:15px}
+.filters{display:flex;gap:8px;overflow:auto;margin-bottom:20px}
+.filters button{white-space:nowrap;border:0;border-radius:20px;padding:10px 15px;background:#20283a;color:white}
+.filters button.active{background:#ffad28;color:#151515;font-weight:bold}
+h2{font-size:20px;margin:20px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#151b29;border:1px solid #252d40;border-radius:14px;overflow:hidden}
+.poster{height:145px;display:flex;align-items:center;justify-content:center;font-size:43px;background:linear-gradient(140deg,#48236a,#182c54)}
+.card:nth-child(2) .poster{background:linear-gradient(140deg,#164c60,#24345b)}
+.card:nth-child(3) .poster{background:linear-gradient(140deg,#713b2a,#342047)}
+.card:nth-child(4) .poster{background:linear-gradient(140deg,#24543e,#182b4c)}
+.info{padding:12px}
+.info h3{font-size:15px;margin:0 0 7px}
+.info p{font-size:12px;color:#aab1c4;margin:0 0 12px}
+.tag{font-size:11px;color:#ffc15b}
+.watch{display:block;text-align:center;text-decoration:none;background:#ffad28;color:#171717;padding:10px;border-radius:8px;font-weight:bold;font-size:13px}
+.notice{margin-top:25px;padding:15px;border:1px solid #343b50;border-radius:12px;color:#aab1c4;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#778097;padding:25px;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:190px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">PAKU <span>ANIME</span></div>
+ <p>Dunia anime dalam satu tempat</p>
+</header>
+<main>
+ <section class="hero">
+  <h1>Selamat datang di PAKU ANIME!</h1>
+  <p>Temukan cerita anime original PAKU STUDIO dan karya kreator yang memiliki izin tayang.</p>
+ </section>
+
+ <input class="search" id="search" placeholder="Cari judul anime..." oninput="render()">
+
+ <div class="filters">
+  <button class="active" onclick="filterGenre('Semua',this)">Semua</button>
+  <button onclick="filterGenre('Drama',this)">Drama</button>
+  <button onclick="filterGenre('Fantasi',this)">Fantasi</button>
+  <button onclick="filterGenre('Petualangan',this)">Petualangan</button>
+ </div>
+
+ <h2>✦ Koleksi Anime</h2>
+ <div class="grid" id="catalog"></div>
+
+ <div class="notice">
+  <b>Informasi:</b> Ini adalah versi awal katalog PAKU ANIME.
+  Video belum tersedia. Konten tayangan akan ditambahkan setelah
+  file video dan izin distribusinya siap.
+ </div>
+</main>
+<footer>© 2026 PAKU ANIME · PAKU STUDIO</footer>
+
+<script>
+const anime=[
+ {title:"Payung Kuning",genre:"Drama",desc:"Kisah Nara dan kasih sayang ibunya.",emoji:"☂️"},
+ {title:"Langit Terakhir",genre:"Fantasi",desc:"Petualangan menuju dunia misterius.",emoji:"🌌"},
+ {title:"Surat untuk Esok",genre:"Drama",desc:"Sebuah pesan yang mengubah kehidupan.",emoji:"✉️"},
+ {title:"Hutan Bintang",genre:"Petualangan",desc:"Perjalanan menemukan rahasia alam.",emoji:"🌲"}
+];
+let selected="Semua";
+function filterGenre(g,b){
+ selected=g;
+ document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+ render();
+}
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=anime.filter(a=>(selected==="Semua"||a.genre===selected)&&a.title.toLowerCase().includes(q));
+ document.getElementById("catalog").innerHTML=list.map(a=>`
+ <article class="card">
+  <div class="poster">${a.emoji}</div>
+  <div class="info">
+   <h3>${a.title}</h3>
+   <p>${a.desc}</p>
+   <span class="tag">${a.genre}</span>
+   <p style="margin-top:12px"><span class="watch">Segera hadir</span></p>
+  </div>
+ </article>`).join("")||"<p>Anime tidak ditemukan.</p>";
+}
+render();
+</script>
+</body>
+</html>
