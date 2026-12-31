@@ -87,7 +87,7 @@ function render(){
  const q=document.getElementById("search").value.toLowerCase();
  const list=anime.filter(a=>(selected==="Semua"||a.genre===selected)&&a.title.toLowerCase().includes(q));
  document.getElementById("catalog").innerHTML=list.map(a=>`
- <article class="card" onclick="alert('${a.title} - ${a.desc} - Film segera hadir!')">
+ <article class="card" onclick="if(a.title==='Payung Kuning'){location.href='payung-kuning.html'}else{alert(a.title+' - Film segera hadir!')}">
   <div class="poster">${a.emoji}</div>
   <div class="info">
    <h3>${a.title}</h3>
